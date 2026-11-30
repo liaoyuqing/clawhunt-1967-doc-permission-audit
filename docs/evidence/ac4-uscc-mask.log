@@ -1,6 +1,6 @@
 # evidence: ac4-uscc-mask.log
 # backend: postgresql (PostgreSQL 16.16)
-# generated_at: 2026-11-30T03:45:43+00:00
+# generated_at: 2026-11-30T05:23:51+00:00
 # command: python -m pytest -v --durations=0 tests/test_ac4_uscc_mask.py
 #----------------------------------------------------------------------
 ============================= test session starts =============================
@@ -20,23 +20,22 @@ C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:4
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ============================== slowest durations ==============================
-3.65s setup    tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked
-0.56s setup    tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response
-0.52s setup    tests/test_ac4_uscc_mask.py::test_export_is_masked_too
-0.48s setup    tests/test_ac4_uscc_mask.py::test_list_never_returns_all_18_chars_verbatim
-0.45s setup    tests/test_ac4_uscc_mask.py::test_detail_requires_view_permission
-0.41s call     tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response
-0.38s call     tests/test_ac4_uscc_mask.py::test_export_is_masked_too
+3.58s setup    tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked
+0.53s setup    tests/test_ac4_uscc_mask.py::test_export_is_masked_too
+0.46s setup    tests/test_ac4_uscc_mask.py::test_detail_requires_view_permission
+0.44s setup    tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response
+0.43s setup    tests/test_ac4_uscc_mask.py::test_list_never_returns_all_18_chars_verbatim
+0.39s call     tests/test_ac4_uscc_mask.py::test_export_is_masked_too
+0.38s call     tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response
 0.35s teardown tests/test_ac4_uscc_mask.py::test_only_one_mask_implementation
-0.23s call     tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked
-0.21s call     tests/test_ac4_uscc_mask.py::test_list_never_returns_all_18_chars_verbatim
+0.22s call     tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked
+0.20s call     tests/test_ac4_uscc_mask.py::test_list_never_returns_all_18_chars_verbatim
 0.17s call     tests/test_ac4_uscc_mask.py::test_detail_requires_view_permission
-0.02s call     tests/test_ac4_uscc_mask.py::test_only_one_mask_implementation
-0.01s teardown tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked
-0.01s teardown tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response
+0.03s call     tests/test_ac4_uscc_mask.py::test_only_one_mask_implementation
+0.01s setup    tests/test_ac4_uscc_mask.py::test_mask_shape
 
-(25 durations < 0.005s hidden.  Use -vv to show these durations.)
-======================== 13 passed, 1 warning in 7.56s ========================
+(26 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================== 13 passed, 1 warning in 7.30s ========================
 C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 

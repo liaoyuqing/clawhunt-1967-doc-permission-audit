@@ -1,6 +1,6 @@
 # evidence: ac2-notfound.log
 # backend: postgresql (PostgreSQL 16.16)
-# generated_at: 2026-11-30T03:45:13+00:00
+# generated_at: 2026-11-30T05:23:22+00:00
 # command: python -m pytest -v --durations=0 tests/test_ac2_notfound.py
 #----------------------------------------------------------------------
 ============================= test session starts =============================
@@ -20,28 +20,31 @@ C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:4
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ============================== slowest durations ==============================
-3.57s setup    tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract
-0.55s setup    tests/test_ac2_notfound.py::test_repository_filters_for_every_role
-0.54s setup    tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable
-0.54s setup    tests/test_ac2_notfound.py::test_quote_visibility_follows_the_same_rule
-0.53s setup    tests/test_ac2_notfound.py::test_admin_without_view_is_forbidden_not_404
-0.52s setup    tests/test_ac2_notfound.py::test_body_contains_no_evidence_of_the_target
-0.51s call     tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable
-0.48s setup    tests/test_ac2_notfound.py::test_repository_cross_site_isolation
-0.46s setup    tests/test_ac2_notfound.py::test_repository_itself_filters_without_the_route
-0.44s setup    tests/test_ac2_notfound.py::test_other_officer_record_absent_from_lists
-0.39s call     tests/test_ac2_notfound.py::test_repository_itself_filters_without_the_route
-0.36s teardown tests/test_ac2_notfound.py::test_quote_visibility_follows_the_same_rule
+3.78s setup    tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract
+0.76s setup    tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable
+0.58s setup    tests/test_ac2_notfound.py::test_body_contains_no_evidence_of_the_target
+0.57s call     tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable
+0.54s setup    tests/test_ac2_notfound.py::test_other_officer_record_absent_from_lists
+0.53s setup    tests/test_ac2_notfound.py::test_repository_itself_filters_without_the_route
+0.53s setup    tests/test_ac2_notfound.py::test_repository_filters_for_every_role
+0.52s setup    tests/test_ac2_notfound.py::test_quote_visibility_follows_the_same_rule
+0.46s setup    tests/test_ac2_notfound.py::test_repository_cross_site_isolation
+0.44s setup    tests/test_ac2_notfound.py::test_admin_without_view_is_forbidden_not_404
 0.35s call     tests/test_ac2_notfound.py::test_repository_filters_for_every_role
-0.23s call     tests/test_ac2_notfound.py::test_repository_cross_site_isolation
-0.21s call     tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract
+0.35s teardown tests/test_ac2_notfound.py::test_quote_visibility_follows_the_same_rule
+0.34s call     tests/test_ac2_notfound.py::test_repository_itself_filters_without_the_route
+0.23s call     tests/test_ac2_notfound.py::test_other_officer_record_absent_from_lists
+0.23s call     tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract
 0.20s call     tests/test_ac2_notfound.py::test_body_contains_no_evidence_of_the_target
-0.20s call     tests/test_ac2_notfound.py::test_other_officer_record_absent_from_lists
+0.19s call     tests/test_ac2_notfound.py::test_repository_cross_site_isolation
 0.01s call     tests/test_ac2_notfound.py::test_quote_visibility_follows_the_same_rule
 0.01s call     tests/test_ac2_notfound.py::test_admin_without_view_is_forbidden_not_404
+0.01s teardown tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable
+0.01s teardown tests/test_ac2_notfound.py::test_body_contains_no_evidence_of_the_target
+0.01s teardown tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract
 
-(8 durations < 0.005s hidden.  Use -vv to show these durations.)
-======================== 9 passed, 1 warning in 10.23s ========================
+(5 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================== 9 passed, 1 warning in 10.75s ========================
 C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 

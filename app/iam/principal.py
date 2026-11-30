@@ -47,6 +47,12 @@ class Principal:
 
     def scope_for_resource(self, resource: str) -> Scope:
         profile = ROLES[self.role]
+        if resource == "audit_log":
+            # Audit visibility follows the role's audit scope: 站点负责人 sees the
+            # rows of their own site, 系统管理员 sees every site of the
+            # organisation (the brief grants the audit query to both, with no
+            # site restriction on the administrator).
+            return profile.audit_scope
         if resource == "contract":
             return profile.contract_scope
         if resource == "quote":

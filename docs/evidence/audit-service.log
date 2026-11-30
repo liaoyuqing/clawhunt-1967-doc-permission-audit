@@ -1,6 +1,6 @@
 # evidence: audit-service.log
 # backend: postgresql (PostgreSQL 16.16)
-# generated_at: 2026-11-30T03:45:56+00:00
+# generated_at: 2026-11-30T05:24:03+00:00
 # command: python -m pytest -v --durations=0 tests/test_audit_service.py
 #----------------------------------------------------------------------
 ============================= test session starts =============================
@@ -20,21 +20,21 @@ C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:4
 
 -- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
 ============================== slowest durations ==============================
-3.50s setup    tests/test_audit_service.py::test_unknown_action_is_rejected
-0.66s call     tests/test_audit_service.py::test_reject_and_quote_approval_are_audited
-0.54s setup    tests/test_audit_service.py::test_audit_rows_are_site_scoped
-0.54s setup    tests/test_audit_service.py::test_reject_and_quote_approval_are_audited
-0.47s setup    tests/test_audit_service.py::test_audit_logs_only_for_site_lead_and_admin
-0.45s setup    tests/test_audit_service.py::test_export_is_audited
-0.40s call     tests/test_audit_service.py::test_audit_rows_are_site_scoped
-0.39s call     tests/test_audit_service.py::test_export_is_audited
-0.39s setup    tests/test_audit_service.py::test_snapshot_uses_the_declared_fields
-0.37s call     tests/test_audit_service.py::test_audit_logs_only_for_site_lead_and_admin
-0.36s teardown tests/test_audit_service.py::test_audit_rows_are_site_scoped
-0.21s call     tests/test_audit_service.py::test_snapshot_uses_the_declared_fields
+3.45s setup    tests/test_audit_service.py::test_unknown_action_is_rejected
+0.61s call     tests/test_audit_service.py::test_reject_and_quote_approval_are_audited
+0.54s setup    tests/test_audit_service.py::test_export_is_audited
+0.53s setup    tests/test_audit_service.py::test_audit_rows_are_site_scoped
+0.52s setup    tests/test_audit_service.py::test_reject_and_quote_approval_are_audited
+0.46s setup    tests/test_audit_service.py::test_audit_logs_only_for_site_lead_and_admin
+0.45s setup    tests/test_audit_service.py::test_snapshot_uses_the_declared_fields
+0.38s call     tests/test_audit_service.py::test_audit_rows_are_site_scoped
+0.35s call     tests/test_audit_service.py::test_export_is_audited
+0.35s teardown tests/test_audit_service.py::test_audit_rows_are_site_scoped
+0.34s call     tests/test_audit_service.py::test_audit_logs_only_for_site_lead_and_admin
+0.19s call     tests/test_audit_service.py::test_snapshot_uses_the_declared_fields
 
 (15 durations < 0.005s hidden.  Use -vv to show these durations.)
-======================== 9 passed, 1 warning in 8.40s =========================
+======================== 9 passed, 1 warning in 8.25s =========================
 C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
 The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
 

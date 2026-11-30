@@ -4,8 +4,8 @@ Roles (as named by the customer):
 
   operator   运营专员         upload, view own site, 核对 (doc.contract.review)
   finance    财务             view, confirm contracts, approve quotes
-  officer    招商业务员       view/create quotes ONLY for the member enterprises
-                             they own; contracts they may only view, also own-only
+  officer    招商业务员       view contracts and create quotes ONLY for the member
+                             enterprises they own -- no review/confirm/approve
   site_lead  站点负责人       everything for their own site
   sysadmin   系统管理员       manage the quote rule table, MAY NOT read contract
                              text (no doc.contract.view, read scope NONE)
@@ -15,6 +15,11 @@ grants the review (核对) step required to reach a confirmable state. Similarly
 operators, being the ones who tick fields off, own doc.review.assign. Those two
 grants are marked in GRANT_RATIONALE because they are judgement calls, not
 literal list items.
+
+反过来的原则同样成立：凡是需求原文没有写出的权限，一律不授予。招商业务员
+因此没有 doc.contract.review —— 原文只给了「查看自己负责企业的合同、可创建
+报价」，核对与确认都留给运营专员与财务。test_ac1_matrix.py 的 SPEC_GRANTS
+把这条写死为规格，代码矩阵与它不符时测试直接失败。
 """
 
 from __future__ import annotations
@@ -44,6 +49,7 @@ class RoleProfile:
     quote_scope: Scope
     rule_scope: Scope
     can_read_audit: bool
+    audit_scope: Scope = Scope.NONE
 
 
 ROLES: dict[str, RoleProfile] = {
@@ -68,7 +74,7 @@ ROLES: dict[str, RoleProfile] = {
     "officer": RoleProfile(
         code="officer",
         label="招商业务员",
-        permissions=frozenset({DOC_CONTRACT_VIEW, DOC_QUOTE_CREATE, DOC_CONTRACT_REVIEW}),
+        permissions=frozenset({DOC_CONTRACT_VIEW, DOC_QUOTE_CREATE}),
         contract_scope=Scope.OWNED,
         quote_scope=Scope.OWNED,
         rule_scope=Scope.NONE,
@@ -82,6 +88,7 @@ ROLES: dict[str, RoleProfile] = {
         quote_scope=Scope.SITE,
         rule_scope=Scope.SITE,
         can_read_audit=True,
+        audit_scope=Scope.SITE,
     ),
     "sysadmin": RoleProfile(
         code="sysadmin",
@@ -91,6 +98,7 @@ ROLES: dict[str, RoleProfile] = {
         quote_scope=Scope.SITE,
         rule_scope=Scope.ORG,
         can_read_audit=True,
+        audit_scope=Scope.ORG,
     ),
 }
 
@@ -104,7 +112,6 @@ GRANT_RATIONALE: dict[tuple[str, str], str] = {
     ("finance", DOC_CONTRACT_CONFIRM): "需求原文",
     ("finance", DOC_QUOTE_APPROVE): "需求原文",
     ("officer", DOC_QUOTE_CREATE): "需求原文",
-    ("officer", DOC_CONTRACT_REVIEW): "业务员核对自己录入的合同字段（受限在本人负责企业）",
     ("site_lead", "*"): "本 site 全部",
     ("sysadmin", DOC_QUOTE_RULE_MANAGE): "需求原文；注意管理员没有 doc.contract.view，不能查看合同正文",
 }

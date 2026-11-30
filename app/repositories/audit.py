@@ -28,8 +28,7 @@ class AuditLogRepository:
         return row
 
     def list(self, limit: int = 100, offset: int = 0, action: str | None = None, target_id: str | None = None):
-        crit = [DocAuditLog.org_id == self.scope.org_id, DocAuditLog.site_id == self.scope.site_id]
-        q = apply_scope(select(DocAuditLog), crit)
+        q = apply_scope(select(DocAuditLog), self.scope.audit_criteria())
         if action:
             q = q.where(DocAuditLog.action == action)
         if target_id:

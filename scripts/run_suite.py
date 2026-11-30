@@ -37,6 +37,7 @@ LOG_TARGETS = {
     "ac3-trigger.log": ["tests/test_ac3_audit_immutable.py"],
     "ac4-uscc-mask.log": ["tests/test_ac4_uscc_mask.py"],
     "audit-service.log": ["tests/test_audit_service.py"],
+    "audit-scope.log": ["tests/test_audit_scope.py"],
     "full-suite.log": [],
 }
 

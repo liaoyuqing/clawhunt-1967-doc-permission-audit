@@ -25,7 +25,7 @@ from sqlalchemy import false
 
 from app.iam.permissions import Scope
 from app.iam.principal import Principal
-from app.models import Contract, MemberEnterprise, Quote, QuoteRule
+from app.models import Contract, DocAuditLog, MemberEnterprise, Quote, QuoteRule
 
 
 @dataclass(frozen=True)
@@ -93,6 +93,19 @@ class DataScope:
         if self.scope is Scope.OWNED:
             return [MemberEnterprise.org_id == self.org_id, MemberEnterprise.owner_id == self.user_id]
         return [MemberEnterprise.org_id == self.org_id]
+
+    def audit_criteria(self):
+        """doc_audit_log scope: site -> own site, org -> every site of the org.
+
+        The audit table carries no enterprise, so the OWNED rule does not apply
+        -- an audit reader is either a site lead (site) or an administrator
+        (org), and NONE yields no rows.
+        """
+        if self.scope is Scope.NONE:
+            return [false()]
+        if self.scope is Scope.SITE:
+            return [DocAuditLog.org_id == self.org_id, DocAuditLog.site_id == self.site_id]
+        return [DocAuditLog.org_id == self.org_id]
 
     def owned_only(self) -> bool:
         return self.scope is Scope.OWNED

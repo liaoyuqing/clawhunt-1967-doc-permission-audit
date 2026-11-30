@@ -44,7 +44,7 @@ roles:
     notes: 确认合同前需完成核对，故同时持有 doc.contract.review
   officer:
     label: 招商业务员
-    permissions: [doc.contract.view, doc.contract.review, doc.quote.create]
+    permissions: [doc.contract.view, doc.quote.create]
     data_scope: {contract: owned, quote: owned, quote_rule: none}
     notes: 只能看自己负责的会员企业的合同与报价单；owned = member_enterprise.owner_id
   site_lead:

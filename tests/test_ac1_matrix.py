@@ -27,7 +27,7 @@ ROLES_UNDER_TEST = ("operator", "finance", "officer", "site_lead", "sysadmin")
 SPEC_GRANTS: dict[str, set[str]] = {
     "doc.contract.upload": {"operator", "site_lead"},
     "doc.contract.view": {"operator", "finance", "officer", "site_lead"},
-    "doc.contract.review": {"operator", "finance", "officer", "site_lead"},
+    "doc.contract.review": {"operator", "finance", "site_lead"},
     "doc.contract.confirm": {"finance", "site_lead"},
     "doc.review.assign": {"operator", "site_lead"},
     "doc.quote.create": {"officer", "site_lead"},
