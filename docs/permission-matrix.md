@@ -6,9 +6,9 @@
 | --- | --- | --- | --- | --- | --- |
 | doc.contract.upload | ✅ | ❌ | ❌ | ✅ | ❌ |
 | doc.contract.view | ✅ | ✅ | ✅（限本人负责企业） | ✅ | ❌ |
-| doc.contract.review | ✅ | ✅ | ✅（限本人负责企业） | ✅ | ❌ |
+| doc.contract.review | ✅ | ❌ | ❌ | ✅ | ❌ |
 | doc.contract.confirm | ❌ | ✅ | ❌ | ✅ | ❌ |
-| doc.review.assign | ✅ | ❌ | ❌ | ✅ | ❌ |
+| doc.review.assign | ❌ | ❌ | ❌ | ✅ | ❌ |
 | doc.quote.create | ❌ | ❌ | ✅（限本人负责企业） | ✅ | ❌ |
 | doc.quote.approve | ❌ | ✅ | ❌ | ✅ | ❌ |
 | doc.quote.rule.manage | ❌ | ❌ | ❌ | ✅ | ✅ |
@@ -23,9 +23,13 @@
 | 站点负责人 | site | site | site | 是 |
 | 系统管理员 | none（读不到合同正文） | site | org | 是 |
 
-判断说明（已写入 `roles.py` 的 `GRANT_RATIONALE`）：
+映射来源（返修 v2 后与订单【本单范围】默认映射逐条对齐，已写入 `roles.py` 的 `GRANT_RATIONALE`）：
 
-- 财务 "确认合同" 前必须先核对字段，因此财务同时持有 `doc.contract.review`；
-- 运营专员 负责"核对"，并需要把合同派进审核队列，因此持有 `doc.contract.review` 与 `doc.review.assign`；
-- 招商业务员 对本人负责企业的合同可核对（`doc.contract.review`），但不能确认；
-- 系统管理员 只持有 `doc.quote.rule.manage`，读范围 none —— **看不到任何合同正文**。
+- 运营专员＝上传、查看本 site、核对（`doc.contract.upload / view / review`），不含 `doc.review.assign`；
+- 财务＝查看、确认合同、审批报价（`doc.contract.view / confirm`、`doc.quote.approve`），不含 `doc.contract.review`；核对与确认分属两个角色，不合并；
+- 招商业务员＝仅本人负责企业的查看与创建报价（`doc.contract.view`、`doc.quote.create`），无核对、无确认、无审批；
+- 站点负责人＝本 site 8 个权限点全部；
+- 系统管理员＝只持有 `doc.quote.rule.manage`，读范围 none —— **看不到任何合同正文**。
+
+`doc.review.assign` 属订单列出但未指定角色的运维权限，按「需求没写的一律不授予」只给站点负责人。
+`tests/test_ac1_matrix.py` 的 `SPEC_GRANTS` 是这份规格的代码副本，两者不一致时测试直接失败。

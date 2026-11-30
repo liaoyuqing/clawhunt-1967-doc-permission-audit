@@ -34,14 +34,14 @@ permission_points:
 roles:
   operator:
     label: 运营专员
-    permissions: [doc.contract.upload, doc.contract.view, doc.contract.review, doc.review.assign]
+    permissions: [doc.contract.upload, doc.contract.view, doc.contract.review]
     data_scope: {contract: site, quote: site, quote_rule: none}
-    notes: 查看本 site；核对即 doc.contract.review
+    notes: 查看本 site；核对即 doc.contract.review；不含 doc.review.assign（订单默认映射未列）
   finance:
     label: 财务
-    permissions: [doc.contract.view, doc.contract.confirm, doc.contract.review, doc.quote.approve]
+    permissions: [doc.contract.view, doc.contract.confirm, doc.quote.approve]
     data_scope: {contract: site, quote: site, quote_rule: none}
-    notes: 确认合同前需完成核对，故同时持有 doc.contract.review
+    notes: 查看、确认合同、审批报价；核对由运营专员完成，财务不持有 doc.contract.review
   officer:
     label: 招商业务员
     permissions: [doc.contract.view, doc.quote.create]

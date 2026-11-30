@@ -22,18 +22,27 @@ from app.iam.roles import ROLES
 
 ROLES_UNDER_TEST = ("operator", "finance", "officer", "site_lead", "sysadmin")
 
-# Hand-written specification of the customer's brief.
+# Hand-written specification of the customer's brief (【本单范围】默认映射),
+# transcribed literally; nothing is added beyond a literal item.
 #   permission -> set of roles that MUST hold it
 SPEC_GRANTS: dict[str, set[str]] = {
     "doc.contract.upload": {"operator", "site_lead"},
     "doc.contract.view": {"operator", "finance", "officer", "site_lead"},
-    "doc.contract.review": {"operator", "finance", "site_lead"},
+    "doc.contract.review": {"operator", "site_lead"},
     "doc.contract.confirm": {"finance", "site_lead"},
-    "doc.review.assign": {"operator", "site_lead"},
+    "doc.review.assign": {"site_lead"},
     "doc.quote.create": {"officer", "site_lead"},
     "doc.quote.approve": {"finance", "site_lead"},
     "doc.quote.rule.manage": {"site_lead", "sysadmin"},
 }
+
+# The two grants the buyer removed in rework 1, pinned so that a later edit
+# cannot quietly add them back: the brief does not list them, therefore they
+# must be refused for these roles.
+REWORK1_REVOKED: tuple[tuple[str, str], ...] = (
+    ("operator", "doc.review.assign"),
+    ("finance", "doc.contract.review"),
+)
 
 # sysadmin must never be able to read the contract body (explicit in the brief).
 SYSADMIN_FORBIDDEN: set[str] = {
@@ -130,6 +139,8 @@ def test_matrix_positive(client, auth, seeded, permission: str, role: str) -> No
 @pytest.mark.parametrize("role", ROLES_UNDER_TEST)
 def test_matrix_negative(client, auth, seeded, permission: str, role: str) -> None:
     """Denied combinations: refused AND no business field in the body."""
+    expected = role in SPEC_GRANTS[permission]
+    assert (permission in ROLES[role].permissions) == expected, "role mapping disagrees with the written spec: " + role + "/" + permission
     granted = permission in ROLES[role].permissions
     if granted:
         pytest.skip("granted; the positive outcome is asserted by the paired test")
@@ -149,6 +160,26 @@ def test_matrix_covers_every_pair_exactly_twice(client, auth, seeded) -> None:
     negatives = [p for p, r in pairs if p not in ROLES[r].permissions]
     assert len(positives) + len(negatives) == 40
     assert len(negatives) >= 20, "a matrix where most pairs are allowed proves little"
+
+
+@pytest.mark.parametrize("role,permission", REWORK1_REVOKED)
+def test_rework1_revoked_grants_are_refused(client, auth, seeded, role: str, permission: str) -> None:
+    """Rework 1: the two extra grants must stay revoked, and the denial body
+    must carry no business field."""
+    assert permission not in ROLES[role].permissions, role + " must NOT hold " + permission
+    assert role not in SPEC_GRANTS[permission], "the written spec must agree: " + role + "/" + permission
+    r, _ = _probe(client, auth(role), permission, seeded)
+    assert r.status_code in (401, 403, 404), role + " must be refused on " + permission + " but got " + str(r.status_code)
+    assert _business_leak(r) == [], "denial body leaked business fields: " + r.text
+    assert set(r.json().keys()) == {"error"}
+
+
+@pytest.mark.parametrize("role", ROLES_UNDER_TEST)
+def test_every_role_matches_spec_exactly(role: str) -> None:
+    """No role may hold a permission the written specification does not list."""
+    spec = {p for p, roles in SPEC_GRANTS.items() if role in roles}
+    code = {p for p in PERMISSION_CODES if p in ROLES[role].permissions}
+    assert code == spec, "role " + role + " holds " + repr(sorted(code - spec)) + " beyond the spec, and lacks " + repr(sorted(spec - code))
 
 
 @pytest.mark.parametrize("permission", sorted(SYSADMIN_FORBIDDEN))

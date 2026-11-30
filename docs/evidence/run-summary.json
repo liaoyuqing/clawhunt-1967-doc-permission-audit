@@ -2,36 +2,36 @@
   "backend": "postgresql",
   "server_banner": "PostgreSQL 16.16",
   "isolated_schema": true,
-  "started_at": "2026-11-30T05:22:05+00:00",
+  "started_at": "2026-11-30T18:03:45+00:00",
   "runs": {
     "ac1-matrix.log": {
       "exit_code": 0,
-      "summary_line": "================= 72 passed, 19 skipped, 1 warning in 55.89s =================="
+      "summary_line": "================= 81 passed, 17 skipped, 1 warning in 57.45s =================="
     },
     "ac2-notfound.log": {
       "exit_code": 0,
-      "summary_line": "======================== 9 passed, 1 warning in 10.75s ========================"
+      "summary_line": "======================== 9 passed, 1 warning in 10.39s ========================"
     },
     "ac3-trigger.log": {
       "exit_code": 0,
-      "summary_line": "======================== 8 passed, 1 warning in 12.05s ========================"
+      "summary_line": "======================== 8 passed, 1 warning in 13.36s ========================"
     },
     "ac4-uscc-mask.log": {
       "exit_code": 0,
-      "summary_line": "======================== 13 passed, 1 warning in 7.30s ========================"
+      "summary_line": "======================= 13 passed, 1 warning in 12.56s ========================"
     },
     "audit-service.log": {
       "exit_code": 0,
-      "summary_line": "======================== 9 passed, 1 warning in 8.25s ========================="
+      "summary_line": "======================== 9 passed, 1 warning in 14.56s ========================"
     },
     "audit-scope.log": {
       "exit_code": 0,
-      "summary_line": "======================== 4 passed, 1 warning in 6.75s ========================="
+      "summary_line": "======================== 4 passed, 1 warning in 11.73s ========================"
     },
     "full-suite.log": {
       "exit_code": 0,
-      "summary_line": "============ 115 passed, 19 skipped, 1 warning in 84.09s (0:01:24) ============"
+      "summary_line": "=========== 124 passed, 17 skipped, 1 warning in 110.08s (0:01:50) ============"
     }
   },
-  "finished_at": "2026-11-30T05:25:44+00:00"
+  "finished_at": "2026-11-30T18:07:54+00:00"
 }

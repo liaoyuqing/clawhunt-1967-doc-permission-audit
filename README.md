@@ -4,7 +4,7 @@
 对应工单 【S5-DOC-028】。全部数据为虚构测试数据，不含任何真实企业或个人信息。
 
 - 8 个权限点注册到 S2-IAM：`doc.contract.upload / view / review / confirm`、`doc.review.assign`、`doc.quote.create / approve`、`doc.quote.rule.manage`
-- 5 个默认角色：运营专员 / 财务 / 招商业务员 / 站点负责人 / 系统管理员（**管理员不能查看合同正文**）
+- 5 个默认角色：运营专员 / 财务 / 招商业务员 / 站点负责人 / 系统管理员（**管理员不能查看合同正文**），映射逐条取自订单【本单范围】，没有判断性授权
 - 数据范围按 `org_id` / `site_id` / 负责人（`owner_id`）在**仓储层**统一过滤，路由层不写 if
 - 统一社会信用代码（USCC）在列表与导出接口掩码，保留前 2 位与后 2 位
 - 审计表 `doc_audit_log` 由**数据库触发器**禁止 UPDATE / DELETE / TRUNCATE
@@ -22,7 +22,8 @@ alembic/versions/0001_doc_tables_and_audit_triggers.py
 config/iam-role-mapping.yaml   S2-IAM 注册用配置（可用脚本校验与代码一致）
 tests/            AC1~AC4 + 审计服务 + 仓储层单测
 scripts/          run_suite.py(证据日志)、pg_schema.py(独立 schema)、export_iam_config.py
-docs/evidence/    本次交付的 pytest 原始输出
+docs/evidence/    pytest 原始输出（PostgreSQL 16.16 全量 + 分项）
+docs/checks/      返修 v2 证据：PostgreSQL 16 上 8×5 矩阵与全量套件的独立副本
 ```
 
 ## 运行
@@ -39,7 +40,8 @@ python -m pytest
 export AUDIT_TEST_DSN='postgresql+psycopg://<user>:<password>@<host>:<port>/<database>'
 python -m pytest
 
-# 3) 生成证据日志 docs/evidence/*.log（每个用例名与耗时）
+# 3) 生成证据日志 docs/evidence/*.log（每个用例名与耗时）；--postgres 时
+#    AC1 矩阵与全量套件还会另存一份到 docs/checks/
 python scripts/run_suite.py --postgres     # 或 --sqlite
 ```
 

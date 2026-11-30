@@ -30,6 +30,9 @@ from urllib.parse import quote
 
 ROOT = Path(__file__).resolve().parents[1]
 EVIDENCE = ROOT / "docs" / "evidence"
+# Rework 2: the PostgreSQL runs of AC1 are also copied to docs/checks/ on their
+# own, so the rework evidence can be cited without opening the whole suite.
+CHECKS = ROOT / "docs" / "checks"
 
 LOG_TARGETS = {
     "ac1-matrix.log": ["tests/test_ac1_matrix.py"],
@@ -39,6 +42,13 @@ LOG_TARGETS = {
     "audit-service.log": ["tests/test_audit_service.py"],
     "audit-scope.log": ["tests/test_audit_scope.py"],
     "full-suite.log": [],
+}
+
+#: Evidence files that are additionally copied into docs/checks/ for a
+#: PostgreSQL run (rework 2 evidence: the 8x5 matrix on a real PostgreSQL 16).
+CHECKS_COPIES = {
+    "ac1-matrix.log": "postgres-ac1-matrix.log",
+    "full-suite.log": "postgres-full-suite.log",
 }
 
 
@@ -57,7 +67,7 @@ def redact(text: str) -> str:
 
 def run_pytest(args: list[str], env: dict[str, str]) -> tuple[int, str]:
     proc = subprocess.run(
-        [sys.executable, "-m", "pytest", "-v", "--durations=0", *args],
+        [sys.executable, "-m", "pytest", "-v", "--durations=0", "-o", "addopts=", *args],
         cwd=str(ROOT),
         env=env,
         capture_output=True,
@@ -135,9 +145,13 @@ def _run_all(env: dict[str, str], backend: str, banner: str, out_dir: Path, summ
         ]
         text = "\n".join(header) + log + "\n"
         (out_dir / name).write_text(text, encoding="utf-8")
+        if backend == "postgresql" and name in CHECKS_COPIES:
+            CHECKS.mkdir(parents=True, exist_ok=True)
+            (CHECKS / CHECKS_COPIES[name]).write_text(text, encoding="utf-8")
         tail = [line for line in log.splitlines() if re.search(r"\d+ (passed|failed|error)", line)]
         summary["runs"][name] = {"exit_code": code, "summary_line": tail[-1] if tail else ""}
         overall = overall or code
+        print(name + ": " + (tail[-1] if tail else "no summary line") + " (exit " + str(code) + ")")
     return overall
 
 

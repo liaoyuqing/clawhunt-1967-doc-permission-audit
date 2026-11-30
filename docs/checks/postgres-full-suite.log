@@ -1,0 +1,346 @@
+# evidence: full-suite.log
+# backend: postgresql (PostgreSQL 16.16)
+# generated_at: 2026-11-30T18:07:53+00:00
+# command: python -m pytest -v --durations=0 (all tests)
+#----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0 -- C:\Users\Administrator\.venvs\hf-bgm\Scripts\python.exe
+cachedir: .pytest_cache
+metadata: {'Python': '3.11.9', 'Platform': 'Windows-10-10.0.26300-SP0', 'Packages': {'pytest': '8.3.4', 'pluggy': '1.7.0'}, 'Plugins': {'asyncio': '1.5.0', 'cov': '6.0.0', 'html': '4.2.0', 'metadata': '3.1.1', 'playwright': '0.10.0', 'anyio': '4.15.1', 'hydra-core': '1.3.2', 'typeguard': '4.5.2'}, 'JAVA_HOME': 'D:\\dev\\jdk-17.0.20+8'}
+rootdir: E:\AI�ӵ�\Clawhunt-2\delivery\work\1967\repo-v2
+configfile: pytest.ini
+plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.AUTO, debug=False, asyncio_default_fixture_loop_scope=function, asyncio_default_test_loop_scope=function
+collecting ... collected 141 items
+
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.upload] PASSED [  0%]
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.view] PASSED [  1%]
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.review] PASSED [  2%]
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.confirm] PASSED [  2%]
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.review.assign] PASSED [  3%]
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.quote.create] PASSED [  4%]
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.quote.approve] PASSED [  4%]
+tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.quote.rule.manage] PASSED [  5%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.upload] PASSED [  6%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.view] PASSED [  7%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.review] PASSED [  7%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.confirm] PASSED [  8%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.review.assign] PASSED [  9%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.create] PASSED [  9%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.approve] PASSED [ 10%]
+tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.rule.manage] PASSED [ 11%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.upload] PASSED [ 12%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.view] PASSED [ 12%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.review] PASSED [ 13%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.confirm] PASSED [ 14%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.review.assign] PASSED [ 14%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.create] PASSED [ 15%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.approve] PASSED [ 16%]
+tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.rule.manage] PASSED [ 17%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.upload] PASSED [ 17%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.view] PASSED [ 18%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.review] PASSED [ 19%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.confirm] PASSED [ 19%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.review.assign] PASSED [ 20%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.create] PASSED [ 21%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.approve] PASSED [ 21%]
+tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.rule.manage] PASSED [ 22%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.upload] PASSED [ 23%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.view] PASSED [ 24%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.review] PASSED [ 24%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.confirm] PASSED [ 25%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.review.assign] PASSED [ 26%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.quote.create] PASSED [ 26%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.quote.approve] PASSED [ 27%]
+tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.quote.rule.manage] PASSED [ 28%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.upload] SKIPPED [ 29%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.view] SKIPPED [ 29%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.review] SKIPPED [ 30%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.confirm] PASSED [ 31%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.review.assign] PASSED [ 31%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.quote.create] PASSED [ 32%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.quote.approve] PASSED [ 33%]
+tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.quote.rule.manage] PASSED [ 34%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.upload] PASSED [ 34%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.view] SKIPPED [ 35%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.review] PASSED [ 36%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.confirm] SKIPPED [ 36%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.review.assign] PASSED [ 37%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.quote.create] PASSED [ 38%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.quote.approve] SKIPPED [ 39%]
+tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.quote.rule.manage] PASSED [ 39%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.upload] PASSED [ 40%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.view] SKIPPED [ 41%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.review] PASSED [ 41%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.confirm] PASSED [ 42%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.review.assign] PASSED [ 43%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.quote.create] SKIPPED [ 43%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.quote.approve] PASSED [ 44%]
+tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.quote.rule.manage] PASSED [ 45%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.upload] SKIPPED [ 46%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.view] SKIPPED [ 46%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.review] SKIPPED [ 47%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.confirm] SKIPPED [ 48%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.review.assign] SKIPPED [ 48%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.quote.create] SKIPPED [ 49%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.quote.approve] SKIPPED [ 50%]
+tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.quote.rule.manage] SKIPPED [ 51%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.upload] PASSED [ 51%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.view] PASSED [ 52%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.review] PASSED [ 53%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.confirm] PASSED [ 53%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.review.assign] PASSED [ 54%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.quote.create] PASSED [ 55%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.quote.approve] PASSED [ 56%]
+tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.quote.rule.manage] SKIPPED [ 56%]
+tests/test_ac1_matrix.py::test_matrix_covers_every_pair_exactly_twice PASSED [ 57%]
+tests/test_ac1_matrix.py::test_rework1_revoked_grants_are_refused[operator-doc.review.assign] PASSED [ 58%]
+tests/test_ac1_matrix.py::test_rework1_revoked_grants_are_refused[finance-doc.contract.review] PASSED [ 58%]
+tests/test_ac1_matrix.py::test_every_role_matches_spec_exactly[operator] PASSED [ 59%]
+tests/test_ac1_matrix.py::test_every_role_matches_spec_exactly[finance] PASSED [ 60%]
+tests/test_ac1_matrix.py::test_every_role_matches_spec_exactly[officer] PASSED [ 60%]
+tests/test_ac1_matrix.py::test_every_role_matches_spec_exactly[site_lead] PASSED [ 61%]
+tests/test_ac1_matrix.py::test_every_role_matches_spec_exactly[sysadmin] PASSED [ 62%]
+tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.confirm] PASSED [ 63%]
+tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.review] PASSED [ 63%]
+tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.upload] PASSED [ 64%]
+tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.view] PASSED [ 65%]
+tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.quote.approve] PASSED [ 65%]
+tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.quote.create] PASSED [ 66%]
+tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.review.assign] PASSED [ 67%]
+tests/test_ac1_matrix.py::test_unknown_permission_code_is_denied PASSED  [ 68%]
+tests/test_ac1_matrix.py::test_iam_config_matches_code PASSED            [ 68%]
+tests/test_ac1_matrix.py::test_unauthenticated_is_401 PASSED             [ 69%]
+tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract PASSED [ 70%]
+tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable PASSED [ 70%]
+tests/test_ac2_notfound.py::test_body_contains_no_evidence_of_the_target PASSED [ 71%]
+tests/test_ac2_notfound.py::test_other_officer_record_absent_from_lists PASSED [ 72%]
+tests/test_ac2_notfound.py::test_repository_itself_filters_without_the_route PASSED [ 73%]
+tests/test_ac2_notfound.py::test_repository_filters_for_every_role PASSED [ 73%]
+tests/test_ac2_notfound.py::test_repository_cross_site_isolation PASSED  [ 74%]
+tests/test_ac2_notfound.py::test_admin_without_view_is_forbidden_not_404 PASSED [ 75%]
+tests/test_ac2_notfound.py::test_quote_visibility_follows_the_same_rule PASSED [ 75%]
+tests/test_ac3_audit_immutable.py::test_triggers_exist_in_the_database PASSED [ 76%]
+tests/test_ac3_audit_immutable.py::test_update_is_refused_and_row_survives PASSED [ 77%]
+tests/test_ac3_audit_immutable.py::test_delete_is_refused_and_row_survives PASSED [ 78%]
+tests/test_ac3_audit_immutable.py::test_bulk_delete_is_refused PASSED    [ 78%]
+tests/test_ac3_audit_immutable.py::test_orm_bulk_update_is_refused PASSED [ 79%]
+tests/test_ac3_audit_immutable.py::test_truncate_is_refused_on_postgresql PASSED [ 80%]
+tests/test_ac3_audit_immutable.py::test_insert_still_works_after_refusals PASSED [ 80%]
+tests/test_ac3_audit_immutable.py::test_service_actions_write_audit_rows PASSED [ 81%]
+tests/test_ac4_uscc_mask.py::test_mask_shape PASSED                      [ 82%]
+tests/test_ac4_uscc_mask.py::test_mask_rules[91330100MA2AB1CD5X-91**************5X] PASSED [ 82%]
+tests/test_ac4_uscc_mask.py::test_mask_rules[91610113MA6TQ7RE9K-91**************9K] PASSED [ 83%]
+tests/test_ac4_uscc_mask.py::test_mask_rules[ABC-***] PASSED             [ 84%]
+tests/test_ac4_uscc_mask.py::test_mask_rules[-] PASSED                   [ 85%]
+tests/test_ac4_uscc_mask.py::test_mask_rules[None-] PASSED               [ 85%]
+tests/test_ac4_uscc_mask.py::test_mask_never_leaks_the_middle PASSED     [ 86%]
+tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked PASSED       [ 87%]
+tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response PASSED [ 87%]
+tests/test_ac4_uscc_mask.py::test_list_never_returns_all_18_chars_verbatim PASSED [ 88%]
+tests/test_ac4_uscc_mask.py::test_detail_requires_view_permission PASSED [ 89%]
+tests/test_ac4_uscc_mask.py::test_export_is_masked_too PASSED            [ 90%]
+tests/test_ac4_uscc_mask.py::test_only_one_mask_implementation PASSED    [ 90%]
+tests/test_audit_scope.py::test_sysadmin_reads_audit_rows_of_every_site PASSED [ 91%]
+tests/test_audit_scope.py::test_site_lead_reads_only_their_own_site PASSED [ 92%]
+tests/test_audit_scope.py::test_other_site_lead_cannot_see_first_site PASSED [ 92%]
+tests/test_audit_scope.py::test_officer_and_operator_have_no_audit_read PASSED [ 93%]
+tests/test_audit_service.py::test_whitelist_matches_the_brief PASSED     [ 94%]
+tests/test_audit_service.py::test_unknown_action_is_rejected PASSED      [ 95%]
+tests/test_audit_service.py::test_hash_is_stable_and_field_sensitive PASSED [ 95%]
+tests/test_audit_service.py::test_canonical_json_is_order_independent PASSED [ 96%]
+tests/test_audit_service.py::test_snapshot_uses_the_declared_fields PASSED [ 97%]
+tests/test_audit_service.py::test_audit_logs_only_for_site_lead_and_admin PASSED [ 97%]
+tests/test_audit_service.py::test_reject_and_quote_approval_are_audited PASSED [ 98%]
+tests/test_audit_service.py::test_export_is_audited PASSED               [ 99%]
+tests/test_audit_service.py::test_audit_rows_are_site_scoped PASSED      [100%]
+
+============================== warnings summary ===============================
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== slowest durations ==============================
+6.65s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.upload]
+2.46s call     tests/test_ac3_audit_immutable.py::test_service_actions_write_audit_rows
+1.95s call     tests/test_ac3_audit_immutable.py::test_update_is_refused_and_row_survives
+1.62s call     tests/test_ac3_audit_immutable.py::test_bulk_delete_is_refused
+1.56s call     tests/test_ac3_audit_immutable.py::test_truncate_is_refused_on_postgresql
+1.50s call     tests/test_ac3_audit_immutable.py::test_orm_bulk_update_is_refused
+1.49s call     tests/test_ac3_audit_immutable.py::test_delete_is_refused_and_row_survives
+1.42s call     tests/test_ac3_audit_immutable.py::test_insert_still_works_after_refusals
+1.36s call     tests/test_audit_service.py::test_reject_and_quote_approval_are_audited
+1.10s call     tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable
+1.04s call     tests/test_audit_scope.py::test_site_lead_reads_only_their_own_site
+0.98s call     tests/test_audit_scope.py::test_sysadmin_reads_audit_rows_of_every_site
+0.90s call     tests/test_audit_service.py::test_audit_rows_are_site_scoped
+0.88s call     tests/test_ac2_notfound.py::test_repository_filters_for_every_role
+0.85s call     tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response
+0.84s call     tests/test_ac4_uscc_mask.py::test_export_is_masked_too
+0.82s call     tests/test_ac2_notfound.py::test_repository_itself_filters_without_the_route
+0.78s call     tests/test_audit_service.py::test_export_is_audited
+0.72s setup    tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.quote.create]
+0.70s call     tests/test_audit_scope.py::test_other_site_lead_cannot_see_first_site
+0.70s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.create]
+0.70s setup    tests/test_audit_scope.py::test_other_site_lead_cannot_see_first_site
+0.69s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.review]
+0.68s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.confirm]
+0.68s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.view]
+0.67s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.confirm]
+0.67s call     tests/test_audit_service.py::test_audit_logs_only_for_site_lead_and_admin
+0.65s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.quote.create]
+0.64s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.approve]
+0.64s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.quote.create]
+0.62s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.review.assign]
+0.62s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.quote.rule.manage]
+0.61s setup    tests/test_audit_scope.py::test_site_lead_reads_only_their_own_site
+0.61s call     tests/test_ac3_audit_immutable.py::test_triggers_exist_in_the_database
+0.61s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.quote.approve]
+0.61s setup    tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.view]
+0.61s setup    tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.quote.approve]
+0.61s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.quote.rule.manage]
+0.60s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.review]
+0.60s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.quote.create]
+0.60s setup    tests/test_ac2_notfound.py::test_admin_without_view_is_forbidden_not_404
+0.60s setup    tests/test_audit_service.py::test_audit_logs_only_for_site_lead_and_admin
+0.59s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.review.assign]
+0.59s setup    tests/test_ac2_notfound.py::test_repository_filters_for_every_role
+0.59s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.approve]
+0.59s setup    tests/test_ac1_matrix.py::test_rework1_revoked_grants_are_refused[finance-doc.contract.review]
+0.59s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.confirm]
+0.59s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.review.assign]
+0.58s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.view]
+0.58s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.quote.create]
+0.58s setup    tests/test_ac2_notfound.py::test_repository_itself_filters_without_the_route
+0.58s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.upload]
+0.58s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.upload]
+0.57s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.quote.approve]
+0.57s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.confirm]
+0.57s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.review.assign]
+0.57s setup    tests/test_ac3_audit_immutable.py::test_service_actions_write_audit_rows
+0.57s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.rule.manage]
+0.57s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.quote.create]
+0.57s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.view]
+0.56s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.approve]
+0.56s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.view]
+0.56s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.confirm]
+0.56s setup    tests/test_ac3_audit_immutable.py::test_delete_is_refused_and_row_survives
+0.56s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.review.assign]
+0.56s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.upload]
+0.56s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.rule.manage]
+0.56s call     tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.confirm]
+0.56s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.review]
+0.56s setup    tests/test_ac3_audit_immutable.py::test_orm_bulk_update_is_refused
+0.56s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.create]
+0.56s setup    tests/test_audit_service.py::test_snapshot_uses_the_declared_fields
+0.55s call     tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.upload]
+0.55s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.quote.approve]
+0.55s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.review]
+0.55s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.view]
+0.55s setup    tests/test_ac4_uscc_mask.py::test_no_raw_uscc_anywhere_in_the_list_response
+0.55s setup    tests/test_ac2_notfound.py::test_absent_and_out_of_scope_are_indistinguishable
+0.55s setup    tests/test_ac2_notfound.py::test_repository_cross_site_isolation
+0.55s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.confirm]
+0.55s setup    tests/test_ac1_matrix.py::test_rework1_revoked_grants_are_refused[operator-doc.review.assign]
+0.55s setup    tests/test_ac4_uscc_mask.py::test_list_never_returns_all_18_chars_verbatim
+0.55s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.upload]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.view]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.rule.manage]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.review.assign]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.quote.approve]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.view]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.quote.approve]
+0.54s setup    tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.upload]
+0.54s setup    tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked
+0.54s setup    tests/test_ac2_notfound.py::test_quote_visibility_follows_the_same_rule
+0.54s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.create]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.upload]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.quote.rule.manage]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.approve]
+0.54s setup    tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.review.assign]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.view]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.review]
+0.54s setup    tests/test_ac1_matrix.py::test_unauthenticated_is_401
+0.54s setup    tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.review]
+0.54s setup    tests/test_ac2_notfound.py::test_body_contains_no_evidence_of_the_target
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.confirm]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.upload]
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_covers_every_pair_exactly_twice
+0.54s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.review]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.review.assign]
+0.53s setup    tests/test_audit_service.py::test_export_is_audited
+0.53s setup    tests/test_audit_service.py::test_audit_rows_are_site_scoped
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.quote.rule.manage]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.review]
+0.53s setup    tests/test_audit_service.py::test_reject_and_quote_approval_are_audited
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.review.assign]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.review]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.contract.upload]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.upload]
+0.53s setup    tests/test_ac4_uscc_mask.py::test_export_is_masked_too
+0.53s setup    tests/test_ac2_notfound.py::test_other_officer_record_absent_from_lists
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[finance-doc.contract.review]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.quote.rule.manage]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.review.assign]
+0.53s setup    tests/test_ac4_uscc_mask.py::test_detail_requires_view_permission
+0.53s setup    tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.confirm]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.quote.create]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.create]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.review.assign]
+0.53s setup    tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract
+0.53s setup    tests/test_audit_scope.py::test_officer_and_operator_have_no_audit_read
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.view]
+0.53s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.view]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.quote.create]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.quote.rule.manage]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.upload]
+0.52s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.confirm]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.quote.approve]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_negative[officer-doc.contract.confirm]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.quote.rule.manage]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.confirm]
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_negative[sysadmin-doc.contract.confirm]
+0.52s setup    tests/test_audit_scope.py::test_sysadmin_reads_audit_rows_of_every_site
+0.52s setup    tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.contract.review]
+0.51s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.contract.review]
+0.51s setup    tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.upload]
+0.51s setup    tests/test_ac1_matrix.py::test_matrix_negative[site_lead-doc.quote.approve]
+0.51s setup    tests/test_audit_service.py::test_unknown_action_is_rejected
+0.50s setup    tests/test_ac3_audit_immutable.py::test_update_is_refused_and_row_survives
+0.50s setup    tests/test_ac3_audit_immutable.py::test_insert_still_works_after_refusals
+0.49s setup    tests/test_ac3_audit_immutable.py::test_bulk_delete_is_refused
+0.49s setup    tests/test_ac3_audit_immutable.py::test_truncate_is_refused_on_postgresql
+0.48s call     tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.review]
+0.48s call     tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.approve]
+0.46s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.quote.rule.manage]
+0.45s call     tests/test_ac2_notfound.py::test_officer_gets_404_for_other_officers_contract
+0.42s call     tests/test_ac2_notfound.py::test_repository_cross_site_isolation
+0.41s call     tests/test_ac4_uscc_mask.py::test_enterprise_list_is_masked
+0.40s call     tests/test_ac2_notfound.py::test_other_officer_record_absent_from_lists
+0.40s call     tests/test_audit_service.py::test_snapshot_uses_the_declared_fields
+0.40s call     tests/test_ac1_matrix.py::test_matrix_positive[sysadmin-doc.quote.rule.manage]
+0.39s call     tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.create]
+0.39s call     tests/test_ac2_notfound.py::test_body_contains_no_evidence_of_the_target
+0.39s call     tests/test_ac4_uscc_mask.py::test_list_never_returns_all_18_chars_verbatim
+0.38s teardown tests/test_audit_service.py::test_audit_rows_are_site_scoped
+0.33s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.contract.view]
+0.32s call     tests/test_ac4_uscc_mask.py::test_detail_requires_view_permission
+0.32s call     tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.contract.view]
+0.31s call     tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.contract.view]
+0.31s call     tests/test_ac1_matrix.py::test_matrix_positive[site_lead-doc.review.assign]
+0.30s call     tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.view]
+0.21s call     tests/test_ac1_matrix.py::test_iam_config_matches_code
+0.02s call     tests/test_ac4_uscc_mask.py::test_only_one_mask_implementation
+0.01s call     tests/test_audit_scope.py::test_officer_and_operator_have_no_audit_read
+0.01s call     tests/test_ac2_notfound.py::test_admin_without_view_is_forbidden_not_404
+0.01s call     tests/test_ac1_matrix.py::test_matrix_positive[operator-doc.quote.rule.manage]
+0.01s call     tests/test_ac1_matrix.py::test_matrix_positive[finance-doc.quote.rule.manage]
+0.01s call     tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.quote.rule.manage]
+0.01s call     tests/test_ac1_matrix.py::test_matrix_positive[officer-doc.contract.review]
+0.01s call     tests/test_ac1_matrix.py::test_matrix_negative[operator-doc.quote.rule.manage]
+0.01s call     tests/test_ac1_matrix.py::test_sysadmin_cannot_touch_contract_content[doc.contract.view]
+
+(245 durations < 0.005s hidden.  Use -vv to show these durations.)
+=========== 124 passed, 17 skipped, 1 warning in 110.08s (0:01:50) ============
+
