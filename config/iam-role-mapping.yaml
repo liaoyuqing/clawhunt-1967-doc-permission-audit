@@ -1,0 +1,67 @@
+# S2-IAM registration payload for the document-automation module.
+#
+# This file is generated from app/iam/permissions.py + app/iam/roles.py
+# (`python scripts/export_iam_config.py` checks that they agree). Bytes are not
+# secrets; the S2-IAM client id / secret are read from the environment at run
+# time and never appear here.
+module: doc-automation
+owner_ticket: S5-DOC-028
+permission_points:
+  - code: doc.contract.upload
+    resource: contract
+    description: 上传合同原件并登记字段
+  - code: doc.contract.view
+    resource: contract
+    description: 查看合同正文与原件下载地址
+  - code: doc.contract.review
+    resource: contract
+    description: 核对合同字段（审核）
+  - code: doc.contract.confirm
+    resource: contract
+    description: 确认合同
+  - code: doc.review.assign
+    resource: review
+    description: 分配审核任务
+  - code: doc.quote.create
+    resource: quote
+    description: 创建报价单
+  - code: doc.quote.approve
+    resource: quote
+    description: 审批报价单
+  - code: doc.quote.rule.manage
+    resource: quote_rule
+    description: 维护报价规则表
+roles:
+  operator:
+    label: 运营专员
+    permissions: [doc.contract.upload, doc.contract.view, doc.contract.review, doc.review.assign]
+    data_scope: {contract: site, quote: site, quote_rule: none}
+    notes: 查看本 site；核对即 doc.contract.review
+  finance:
+    label: 财务
+    permissions: [doc.contract.view, doc.contract.confirm, doc.contract.review, doc.quote.approve]
+    data_scope: {contract: site, quote: site, quote_rule: none}
+    notes: 确认合同前需完成核对，故同时持有 doc.contract.review
+  officer:
+    label: 招商业务员
+    permissions: [doc.contract.view, doc.contract.review, doc.quote.create]
+    data_scope: {contract: owned, quote: owned, quote_rule: none}
+    notes: 只能看自己负责的会员企业的合同与报价单；owned = member_enterprise.owner_id
+  site_lead:
+    label: 站点负责人
+    permissions: [doc.contract.upload, doc.contract.view, doc.contract.review, doc.contract.confirm, doc.review.assign, doc.quote.create, doc.quote.approve, doc.quote.rule.manage]
+    data_scope: {contract: site, quote: site, quote_rule: site}
+    can_read_audit: true
+    notes: 本 site 全部
+  sysadmin:
+    label: 系统管理员
+    permissions: [doc.quote.rule.manage]
+    data_scope: {contract: none, quote: site, quote_rule: org}
+    can_read_audit: true
+    notes: 管理规则表，不能查看合同正文（无 doc.contract.view，读范围 none）
+audit:
+  table: doc_audit_log
+  actions: [upload, issue_download_url, update_field, confirm, reject, approve_quote, export]
+  immutable_by: [trg_doc_audit_log_no_update, trg_doc_audit_log_no_delete, trg_doc_audit_log_no_truncate]
+  read_endpoint: GET /api/doc/audit-logs
+  read_roles: [site_lead, sysadmin]

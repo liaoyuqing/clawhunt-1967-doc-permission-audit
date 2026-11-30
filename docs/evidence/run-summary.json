@@ -1,0 +1,33 @@
+{
+  "backend": "postgresql",
+  "server_banner": "PostgreSQL 16.16",
+  "isolated_schema": true,
+  "started_at": "2026-11-30T03:43:57+00:00",
+  "runs": {
+    "ac1-matrix.log": {
+      "exit_code": 0,
+      "summary_line": "================= 71 passed, 20 skipped, 1 warning in 55.92s =================="
+    },
+    "ac2-notfound.log": {
+      "exit_code": 0,
+      "summary_line": "======================== 9 passed, 1 warning in 10.23s ========================"
+    },
+    "ac3-trigger.log": {
+      "exit_code": 0,
+      "summary_line": "======================== 8 passed, 1 warning in 12.51s ========================"
+    },
+    "ac4-uscc-mask.log": {
+      "exit_code": 0,
+      "summary_line": "======================== 13 passed, 1 warning in 7.56s ========================"
+    },
+    "audit-service.log": {
+      "exit_code": 0,
+      "summary_line": "======================== 9 passed, 1 warning in 8.40s ========================="
+    },
+    "full-suite.log": {
+      "exit_code": 0,
+      "summary_line": "============ 110 passed, 20 skipped, 1 warning in 92.20s (0:01:32) ============"
+    }
+  },
+  "finished_at": "2026-11-30T03:47:35+00:00"
+}

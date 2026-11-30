@@ -1,0 +1,21 @@
+# evidence: ac3-trigger-probe.txt (independent of pytest)
+# generated_at: 2026-11-30T03:43:55+00:00
+# command: python scripts/ac3_trigger_probe.py
+#----------------------------------------------------------------------
+
+target: PostgreSQL 16.16
+schema: probe_7df9428b49
+trigger installed: trg_doc_audit_log_no_delete (BEFORE ROW, enabled=O)
+trigger installed: trg_doc_audit_log_no_truncate (BEFORE STATEMENT, enabled=O)
+trigger installed: trg_doc_audit_log_no_update (BEFORE ROW, enabled=O)
+insert: 1 row accepted (append path works)
+UPDATE: refused by server -- (psycopg.errors.InsufficientPrivilege) doc_audit_log is append-only: UPDATE is forbidden on doc_audit_log
+    sqlstate=42501  detail=doc_audit_log is append-only: UPDATE is forbidden on doc_audit_log
+    rows before=1 rows after rollback=1
+DELETE: refused by server -- (psycopg.errors.InsufficientPrivilege) doc_audit_log is append-only: DELETE is forbidden on doc_audit_log
+    sqlstate=42501  detail=doc_audit_log is append-only: DELETE is forbidden on doc_audit_log
+    rows before=1 rows after rollback=1
+TRUNCATE: refused by server -- (psycopg.errors.InsufficientPrivilege) doc_audit_log is append-only: TRUNCATE is forbidden on doc_audit_log
+    sqlstate=42501  detail=doc_audit_log is append-only: TRUNCATE is forbidden on doc_audit_log
+    rows before=1 rows after rollback=1
+RESULT: OK -- UPDATE, DELETE and TRUNCATE all refused by the database; the audit row is intact

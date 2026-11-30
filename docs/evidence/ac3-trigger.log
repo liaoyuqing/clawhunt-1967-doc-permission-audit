@@ -1,0 +1,47 @@
+# evidence: ac3-trigger.log
+# backend: postgresql (PostgreSQL 16.16)
+# generated_at: 2026-11-30T03:45:31+00:00
+# command: python -m pytest -v --durations=0 tests/test_ac3_audit_immutable.py
+#----------------------------------------------------------------------
+============================= test session starts =============================
+platform win32 -- Python 3.11.9, pytest-8.3.4, pluggy-1.7.0
+rootdir: E:\AI�ӵ�\Clawhunt-2\delivery\work\1967\repo
+configfile: pyproject.toml
+plugins: asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collected 8 items
+
+tests\test_ac3_audit_immutable.py ........                               [100%]
+
+============================== warnings summary ===============================
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40
+  C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\starlette\testclient.py:40: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = typing.Callable[[], typing.ContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+============================== slowest durations ==============================
+3.10s setup    tests/test_ac3_audit_immutable.py::test_triggers_exist_in_the_database
+1.16s call     tests/test_ac3_audit_immutable.py::test_service_actions_write_audit_rows
+0.82s call     tests/test_ac3_audit_immutable.py::test_update_is_refused_and_row_survives
+0.74s call     tests/test_ac3_audit_immutable.py::test_truncate_is_refused_on_postgresql
+0.74s call     tests/test_ac3_audit_immutable.py::test_bulk_delete_is_refused
+0.66s call     tests/test_ac3_audit_immutable.py::test_insert_still_works_after_refusals
+0.66s call     tests/test_ac3_audit_immutable.py::test_orm_bulk_update_is_refused
+0.65s call     tests/test_ac3_audit_immutable.py::test_delete_is_refused_and_row_survives
+0.52s setup    tests/test_ac3_audit_immutable.py::test_service_actions_write_audit_rows
+0.47s setup    tests/test_ac3_audit_immutable.py::test_update_is_refused_and_row_survives
+0.46s setup    tests/test_ac3_audit_immutable.py::test_truncate_is_refused_on_postgresql
+0.46s setup    tests/test_ac3_audit_immutable.py::test_insert_still_works_after_refusals
+0.46s setup    tests/test_ac3_audit_immutable.py::test_bulk_delete_is_refused
+0.46s setup    tests/test_ac3_audit_immutable.py::test_orm_bulk_update_is_refused
+0.45s setup    tests/test_ac3_audit_immutable.py::test_delete_is_refused_and_row_survives
+0.38s teardown tests/test_ac3_audit_immutable.py::test_service_actions_write_audit_rows
+0.24s call     tests/test_ac3_audit_immutable.py::test_triggers_exist_in_the_database
+
+(7 durations < 0.005s hidden.  Use -vv to show these durations.)
+======================== 8 passed, 1 warning in 12.51s ========================
+C:\Users\Administrator\.venvs\hf-bgm\Lib\site-packages\pytest_asyncio\plugin.py:306: PytestDeprecationWarning: The configuration option "asyncio_default_fixture_loop_scope" is unset.
+The event loop scope for asynchronous fixtures will default to the fixture scope. Future versions of pytest-asyncio will default the loop scope for asynchronous fixtures to "function" scope. Set the default fixture loop scope explicitly in order to avoid unexpected behavior in the future. Valid fixture loop scopes are: "function", "class", "module", "package", "session". Set it to "fixture-scope" to keep the current behavior.
+
+  warnings.warn(PytestDeprecationWarning(_DEFAULT_FIXTURE_LOOP_SCOPE_UNSET))
+
